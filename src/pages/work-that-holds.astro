@@ -1,235 +1,263 @@
 ---
+/*
+  /work-that-holds (rebuilt 2026-12-10 on the pattern of /writing on
+  worththatholds.com). Its job: let a reader judge in a couple of minutes
+  whether Brandon understands the problem in front of them, then point to
+  the one essay to read first. The library lives on Work That Holds
+  (Substack). This page does not grow as essays publish: only the "Newest"
+  line changes, read from the feed at build time.
+*/
 import Base from '../layouts/Base.astro';
+import { series, capstone, problems } from '../data/essays';
+import { newestEssay } from '../data/feed';
 
-const seriesPapers = [
-  {
-    title: "The Five Breakpoints Leaders Miss",
-    description: "Why transformations fail: five predictable breakpoints behind stalled change and stalled AI programs, and the question that detects each one early.",
-    url: "https://www.workthatholds.com/p/the-five-breakpoints-leaders-miss",
-  },
-  {
-    title: "The Stewardship Gap",
-    description: "Change fades after launch because keeping it alive is nobody's job. How to sustain change in an organization by closing the stewardship gap.",
-    url: "https://www.workthatholds.com/p/the-stewardship-gap",
-  },
-  {
-    title: "Designed to Stall",
-    description: "A stalled transformation is usually designed that way: the choices that make failure the path of least resistance, and how to see them before launch.",
-    url: "https://www.workthatholds.com/p/designed-to-stall",
-  },
-  {
-    title: "The AI Mirror",
-    description: "Why AI projects fail after the pilot: the deployment exposes the organization around it. What it reveals, and what to fix first.",
-    url: "https://www.workthatholds.com/p/the-ai-mirror",
-  },
-  {
-    title: "Before It Breaks",
-    description: "How to make change stick in an organization: seven disciplines leaders apply before the launch, not after the stall.",
-    url: "https://www.workthatholds.com/p/before-it-breaks",
-  },
-  {
-    title: "The Leader the Work Requires",
-    description: "Leading transformational change: what the leader believes about the people they lead, and whether they act on it when it costs something.",
-    url: "https://www.workthatholds.com/p/the-leader-the-work-requires",
-  },
-];
+const newest = await newestEssay();
+const fmt = (iso: string) =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 
-const personalPapers = [
-  {
-    title: "The Interview Audit",
-    description: "Questions to ask before accepting a leadership role: how to screen an organization for whether your mandate can succeed, before you say yes.",
-    url: "https://www.workthatholds.com/p/the-interview-audit",
-  },
-  // "Worth That Holds" (the root-condition essay) returns here once written.
-];
+const description =
+  'Why transformations and AI programs fail, and what to fix first: Brandon Freitag’s argument in six claims, and the one essay to read for the problem you are facing.';
 
-const practicePapers = [
-  {
-    title: "Your AI Agent Won't Save You",
-    description: "Why AI agents fail in production: the five breakpoints that decide an enterprise AI deployment before the technology gets the blame.",
-    url: "https://www.workthatholds.com/p/your-ai-agent-wont-save-you",
-  },
-  {
-    title: "The Win Rate Illusion",
-    date: "June 16",
-    description: "Your sales win rate measures the signature, not the customer's result. Two illusions revenue teams stopped questioning, and what they cost.",
-    url: "https://www.workthatholds.com/p/the-win-rate-illusion",
-  },
-  {
-    title: "The Flaw in Forward Deployment",
-    date: "June 23",
-    description: "The forward deployed engineer model solves the wrong problem for enterprise AI. Technical capability isn't the constraint; the organization is.",
-    url: "https://www.workthatholds.com/p/the-flaw-in-forward-deployment",
-  },
-  {
-    title: "The Altitude Problem",
-    date: "June 30",
-    description: "AI governance challenges start upstream of governance. Why the conversation happens at the wrong altitude, and where the problem sits.",
-    url: "https://www.workthatholds.com/p/the-band-aid-problem",
-  },
-  {
-    title: "When Good Enough Isn't",
-    date: "July 7",
-    description: "Watermelon metrics: the dashboard is green and the results aren't. What your success rate is hiding, and why the system is built not to notice.",
-    url: "https://www.workthatholds.com/p/when-good-enough-isnt",
-  },
-];
+const seriesJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Why Change Fails',
+  description:
+    'The Why Change Fails series makes the argument in six papers: transformations fail in predictable ways, and they can be designed to hold.',
+  itemListElement: [...series, capstone].map((e, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: e.title,
+    url: e.url,
+  })),
+};
 ---
 
-<Base title="Work That Holds" description="A six-paper series on the structural reasons large-scale initiatives break down and the disciplines required to address them before they do.">
+<Base title="Work That Holds" description={description} jsonLd={seriesJsonLd}>
   <p class="kicker">The writing</p>
   <h1>Work That Holds</h1>
-
-  <p>Bain (2024) finds that 88 percent of business transformations fall short of their original ambitions. The conditions for that shortfall are usually set before the work begins.</p>
-
-  <p><a href="https://workthatholds.com" target="_blank" rel="noopener noreferrer">Work That Holds</a> is a publication for senior leaders who want an honest read on why that happens and what it takes to build something that holds.</p>
-
-  <h2>The Why Change Fails series</h2>
-
-  <ol class="paper-list">
-    {seriesPapers.map((paper) => (
-      <li class="paper-item">
-        <a href={paper.url} target="_blank" rel="noopener noreferrer" class="paper-title">{paper.title}</a>
-        <p class="paper-description">{paper.description}</p>
-      </li>
-    ))}
-  </ol>
-
-  <div class="research-callout">
-    <p class="research-callout__label">The research behind the essays</p>
-    <p class="research-callout__body">Sources across consulting firms, academic institutions, and business media, organized by breakpoint and searchable by publisher.</p>
-    <a href="https://research.workthatholds.com" target="_blank" rel="noopener noreferrer" class="research-callout__link">Explore the evidence</a>
-  </div>
-
-  <h2>The Work in Practice</h2>
-
-  <ol class="paper-list">
-    {practicePapers.map((paper) => (
-      <li class="paper-item">
-        {paper.url ? (
-          <a href={paper.url} target="_blank" rel="noopener noreferrer" class="paper-title">{paper.title}</a>
-        ) : (
-          <span class="paper-title paper-title--upcoming">{paper.title} <span class="paper-date">{paper.date}</span></span>
-        )}
-        <p class="paper-description">{paper.description}</p>
-      </li>
-    ))}
-  </ol>
-
-  <h2>The Work at a Personal Level</h2>
-
-  <ol class="paper-list">
-    {personalPapers.map((paper) => (
-      <li class="paper-item">
-        {paper.url ? (
-          <a href={paper.url} target="_blank" rel="noopener noreferrer" class="paper-title">{paper.title}</a>
-        ) : (
-          <span class="paper-title paper-title--upcoming">{paper.title}</span>
-        )}
-        <p class="paper-description">{paper.description}</p>
-      </li>
-    ))}
-  </ol>
-
-  <p class="archive-link">
-    <a href="https://workthatholds.com" target="_blank" rel="noopener noreferrer">Read the full Work That Holds archive on Substack</a>
+  <p class="lead">
+    Transformations and AI programs fail in predictable ways, and most of the
+    causes sit in the organization, not the technology.
+    <a href="https://www.workthatholds.com">Work That Holds</a> is where
+    Brandon makes that case. Six papers carry the argument.
   </p>
+
+  <section class="block">
+    <p class="eyebrow">01 · The argument</p>
+    <ol class="claims">
+      {series.map((e) => (
+        <li class="claim">
+          <span class="claim__n" aria-hidden="true">{String(e.paper).padStart(2, '0')}</span>
+          <p class="claim__text">{e.claim}</p>
+          <a class="claim__link" href={e.url}>Paper {e.paper}: {e.title}</a>
+        </li>
+      ))}
+    </ol>
+    <p class="foot">
+      <a href={capstone.url}>{capstone.title}</a> gathers the series into one
+      essay. The sources behind the papers are at
+      <a href="https://research.workthatholds.com">research.workthatholds.com</a>.
+    </p>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">02 · What are you seeing?</p>
+    <h2>Start with the one that sounds familiar.</h2>
+    <ul class="problems">
+      {problems.map((p) => (
+        <li class="problem">
+          <span class="problem__q">{p.problem}</span>
+          <span class="problem__read">
+            <span class="tag">Read first</span>
+            <a href={p.url}>{p.label}</a>
+            <span class="problem__title">{p.title}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">03 · If it sounds like your program</p>
+    <h2>Find out what is blocking it.</h2>
+    <p>
+      The practice built on this work is
+      <a href="https://worththatholds.com">Worth That Holds</a>. Its self-check
+      takes two minutes and shows where an initiative is most likely to break.
+    </p>
+    <p class="actions">
+      <a class="action action--primary" href="https://worththatholds.com/self-check">Try the two-minute self-check</a>
+      <a class="action" href="https://www.workthatholds.com/subscribe">Subscribe to Work That Holds</a>
+    </p>
+  </section>
+
+  <section class="more">
+    <p class="more__newest">
+      <span class="tag">Newest</span>
+      <a href={newest.url}>{newest.title}</a>
+      <span class="more__date">{fmt(newest.date)}</span>
+    </p>
+    <p class="more__all">
+      Every essay, newest first, is on
+      <a href="https://www.workthatholds.com/archive">Work That Holds</a>.
+    </p>
+  </section>
 </Base>
 
 <style>
-  h2 {
-    margin-top: 2.5rem;
-  }
-
-  .paper-list {
-    list-style: none;
-    margin: 0 0 2.5rem 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .paper-item {
-    border-top: 1px solid var(--color-border);
-    padding-top: 1.5rem;
-  }
-
-  .paper-title {
-    display: block;
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--color-primary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    margin-bottom: 0.5rem;
-  }
-
-  .paper-title--upcoming {
+  .lead {
+    font-size: 1.125rem;
     color: var(--color-secondary);
-    text-decoration: none;
-    cursor: default;
+    margin-bottom: 0;
   }
 
-  .paper-date {
+  .block {
+    margin-top: 3.5rem;
+  }
+
+  /* Section label: mono, no rule, so the page's one gold kicker stays the
+     only ruled label. */
+  .eyebrow,
+  .tag {
     font-family: var(--font-mono);
-    font-weight: 400;
     font-size: 0.75rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: var(--color-secondary);
   }
+  .eyebrow {
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
 
-  .paper-description {
-    font-size: 0.95rem;
-    color: var(--color-secondary);
-    line-height: 1.6;
+  .claims {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .claim {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.4rem;
+    padding: 1.15rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .claim:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .claim__n {
+    grid-row: span 2;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--color-gold);
+    padding-top: 0.25rem;
+  }
+  .claim__text {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1.45;
+    color: var(--color-body);
     margin: 0;
   }
-
-  .research-callout {
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-    padding: 1.25rem 1.5rem;
-    margin: 2.5rem 0;
-    background: var(--color-surface);
-  }
-
-  .research-callout__label {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-secondary);
-    margin: 0 0 0.4rem 0;
-  }
-
-  .research-callout__body {
-    font-size: 0.95rem;
-    color: var(--color-secondary);
-    line-height: 1.6;
-    margin: 0 0 0.85rem 0;
-  }
-
-  .research-callout__link {
+  .claim__link {
     font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--color-primary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    font-weight: 500;
+  }
+  .foot {
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--color-secondary);
   }
 
-  .research-callout__link:hover {
-    opacity: 0.7;
+  .problems {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
   }
-
-  .archive-link {
+  .problem {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 2.5rem;
+    padding: 1.25rem 0;
     border-top: 1px solid var(--color-border);
-    padding-top: 1.5rem;
-    margin-top: 0;
+    align-items: start;
+  }
+  .problem:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .problem__q {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .problem__read {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .problem__read a {
+    font-weight: 600;
+  }
+  .problem__title {
+    color: var(--color-secondary);
+    font-size: 0.9rem;
   }
 
-  .archive-link a {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .action {
+    display: inline-block;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 600;
     font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .action--primary {
+    background: var(--color-primary);
+    color: var(--color-bg);
+  }
+
+  .more {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    gap: 0.5rem;
+  }
+  .more p {
+    margin: 0;
+  }
+  .more__newest {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
+  }
+  .more__newest a {
+    font-weight: 600;
+  }
+  .more__date,
+  .more__all {
+    color: var(--color-secondary);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 640px) {
+    .problem {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -9,9 +9,11 @@ interface Props {
   description: string;
   /** Add the schema.org Person markup (home and About). */
   person?: boolean;
+  /** Extra schema.org markup for this page. */
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, person = false } = Astro.props;
+const { title, description, person = false, jsonLd } = Astro.props;
 // The home page's tab title is the name alone, for name searches.
 const fullTitle = title === 'Home' ? 'Brandon Freitag' : `${title} — Brandon Freitag`;
 const canonical = new URL(Astro.url.pathname, 'https://brandonfreitag.com').href;
@@ -44,6 +46,7 @@ const ogImage = 'https://brandonfreitag.com/og/default.png';
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{fullTitle}</title>
     {person && <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <header>

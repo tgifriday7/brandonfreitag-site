@@ -1,0 +1,29 @@
+# Publishing-day rebuild, so the "Newest" line on /work-that-holds, read
+# from the Work That Holds feed at build time (src/data/feed.ts), follows
+# the publication. Essays go out Tuesdays (sometimes Thursdays) about 8:00
+# Denver. GitHub cron is UTC only, so it runs at 14:30 and 15:30 UTC: one
+# of the two is 8:30 Denver whether daylight time is on or off.
+#
+# Needs one repository secret, VERCEL_DEPLOY_HOOK: the URL of a deploy hook
+# created in Vercel (Project > Settings > Git > Deploy Hooks, branch main).
+# Until it exists the job notes that and passes.
+name: Publishing-day rebuild
+on:
+  schedule:
+    - cron: '30 14,15 * * 2,4'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::VERCEL_DEPLOY_HOOK is not set; skipping the rebuild."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Rebuild requested."
